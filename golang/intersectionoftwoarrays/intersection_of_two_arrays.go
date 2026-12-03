@@ -22,35 +22,21 @@
 package intersectionoftwoarrays
 
 func intersection(nums1 []int, nums2 []int) []int {
-	var shorter []int
-	var longer []int
-	var m map[int]int
-	var set map[int]int
+	m := make(map[int]int, len(nums1))
+	set := make(map[int]int, len(nums1))
 
-	if len(nums1) < len(nums2) {
-		shorter = nums1
-		longer = nums2
-		m = make(map[int]int, len(nums1))
-		set = make(map[int]int, len(nums1))
-	} else {
-		shorter = nums2
-		longer = nums1
-		m = make(map[int]int, len(nums2))
-		set = make(map[int]int, len(nums2))
+	for i := 0; i < len(nums1); i++ {
+		m[nums1[i]]++
 	}
 
-	for i := 0; i < len(shorter); i++ {
-		m[shorter[i]]++
-	}
-
-	for i := 0; i < len(longer); i++ {
-		if _, ok := m[longer[i]]; ok {
-			set[longer[i]] = i
+	for i := 0; i < len(nums2); i++ {
+		if _, ok := m[nums2[i]]; ok {
+			set[nums2[i]]++
 		}
 	}
-	
+
 	keys := make([]int, 0)
-	for k, _ := range set {
+	for k := range set {
 		keys = append(keys, k)
 	}
 
