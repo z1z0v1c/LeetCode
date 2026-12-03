@@ -27,18 +27,20 @@ func isAnagram(s string, t string) bool {
 		return false
 	}
 
-	runes1 := make(map[rune]int, len(s))
-	for _, rn := range s {
-		runes1[rn]++
+	sRunes := []rune(s)
+	tRunes := []rune(t)
+
+	sRunesCount := make(map[rune]int, len(sRunes))
+	tRunesCount := make(map[rune]int, len(t))
+
+	for i := 0; i < len(sRunes); i++ {
+		sRunesCount[sRunes[i]]++;
+		tRunesCount[tRunes[i]]++;
 	}
 
-	runes2 := make(map[rune]int, len(t))
-	for _, rn := range t {
-		runes2[rn]++
-	}
-
-	for k, v := range runes1 {
-		if v != runes2[k] {
+	// returns zero value for missing keys
+	for k, v := range sRunesCount {
+		if tRunesCount[k] != v {
 			return false
 		}
 	}
