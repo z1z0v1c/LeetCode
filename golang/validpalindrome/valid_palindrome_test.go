@@ -23,6 +23,11 @@ func TestIsPalindrome(t *testing.T) {
 			s:    " ",
 			want: true,
 		},
+		{
+			name: "digit and letter mismatch",
+			s:    "0P",
+			want: false,
+		},
 	}
 
 	for _, test := range tests {

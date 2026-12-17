@@ -35,8 +35,7 @@ func isPalindrome(s string) bool {
 
 	s = strings.ToLower(s)
 	for _, r := range s {
-		// unicode.IsLetter(r)
-		if r >= 'a' && r <= 'z' {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
 			runes = append(runes, r)
 		}
 	}
