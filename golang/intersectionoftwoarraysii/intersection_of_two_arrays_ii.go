@@ -23,19 +23,16 @@
 package intersectionoftwoarraysii
 
 func intersect(nums1 []int, nums2 []int) []int {
-	temp := make(map[int][]int)
+	temp := make(map[int]int)
 	for _, n := range nums1 {
-		if _, ok := temp[n]; !ok {
-			temp[n] = []int{0, 0}
-		}
-		temp[n][0]++
+		temp[n]++
 	}
 
 	res := []int{}
 	for _, n := range nums2 {
-		if _, ok := temp[n]; ok && temp[n][1] < temp[n][0] {
+		if temp[n] > 0 {
 			res = append(res, n)
-			temp[n][1]++
+			temp[n]--
 		}
 	}
 
