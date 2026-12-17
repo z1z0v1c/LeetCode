@@ -40,7 +40,7 @@ package baseballgame
 import "strconv"
 
 func calPoints(operations []string) int {
-	scores := make([]int16, 0)
+	scores := make([]int, 0)
 
 	for _, o := range operations {
 		switch o {
@@ -54,15 +54,15 @@ func calPoints(operations []string) int {
 			l := len(scores)
 			scores = scores[:l-1]
 		default:
-			i, _ := strconv.ParseInt(o, 10, 16)
-			scores = append(scores, int16(i))
+			i, _ := strconv.ParseInt(o, 10, 32)
+			scores = append(scores, int(i))
 		}
 	}
 
-	var sum int16
+	var sum int
 	for _, s := range scores {
 		sum += s
 	}
 
-	return int(sum)
+	return sum
 }
