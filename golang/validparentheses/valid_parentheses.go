@@ -43,24 +43,27 @@ func isValid(s string) bool {
 		switch r {
 		case '(', '[', '{':
 			stack = append(stack, r)
-		case ')':
-			if len(stack) == 0 || stack[len(stack)-1] != '(' {
+		default:
+			if len(stack) == 0 {
 				return false
-			} else {
-				stack = stack[:len(stack)-1]
 			}
-		case ']':
-			if len(stack) == 0 || stack[len(stack)-1] != '[' {
-				return false
-			} else {
-				stack = stack[:len(stack)-1]
+
+			switch r {
+			case ')':
+				if stack[len(stack)-1] != '(' {
+					return false
+				}
+			case ']':
+				if stack[len(stack)-1] != '[' {
+					return false
+				}
+			case '}':
+				if stack[len(stack)-1] != '{' {
+					return false
+				}
 			}
-		case '}':
-			if len(stack) == 0 || stack[len(stack)-1] != '{' {
-				return false
-			} else {
-				stack = stack[:len(stack)-1]
-			}
+
+			stack = stack[:len(stack)-1]
 		}
 	}
 
