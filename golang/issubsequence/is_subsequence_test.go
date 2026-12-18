@@ -21,6 +21,12 @@ func TestIsSubsequence(t *testing.T) {
 			t:    "ahbgdc",
 			want: false,
 		},
+		{
+			name: "empty target",
+			s:    "abc",
+			t:    "",
+			want: false,
+		},
 	}
 
 	for _, test := range tests {
