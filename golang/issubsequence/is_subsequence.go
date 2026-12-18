@@ -36,14 +36,17 @@ func isSubsequence(s string, t string) bool {
 
 	index := 0
 	for i := 0; i < len(s); i++ {
+		found := false
 		for j := index; j < len(t); j++ {
 			if s[i] == t[j] {
+				found = true
+				index = j + 1
 				break
 			}
+		}
 
-			if j == len(t)-1 {
-				return false
-			}
+		if !found {
+			return false
 		}
 	}
 
