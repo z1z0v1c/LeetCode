@@ -18,6 +18,11 @@ func TestMoveZeroes(t *testing.T) {
 			nums: []int{0},
 			want: []int{0},
 		},
+		{
+			name: "leading non-zero",
+			nums: []int{1, 0, 1},
+			want: []int{1, 1, 0},
+		},
 	}
 
 	for _, test := range tests {

@@ -24,15 +24,11 @@
 package movezeroes
 
 func moveZeroes(nums []int) {
-	for i, j := 0, 1; j < len(nums); i, j = i+1, j+1 {
-		if nums[i] != 0 {
-			continue
+	slow := 0
+	for fast := range nums {
+		if nums[fast] != 0 {
+			nums[slow], nums[fast] = nums[fast], nums[slow]
+			slow++
 		}
-
-		for nums[j] == 0 && j < len(nums)-1 {
-			j++
-		}
-
-		nums[i], nums[j] = nums[j], 0
 	}
 }
