@@ -30,43 +30,26 @@ package mergetwosortedlists
 import cs "github.com/z1z0v1c/leetcode/commonstructs"
 
 func mergeTwoLists(list1 *cs.ListNode, list2 *cs.ListNode) *cs.ListNode {
-	if list1 == nil {
-		return list2
-	}
-	if list2 == nil {
-		return list1
-	}
+	head := &cs.ListNode{}
+	current := head 
 
-	var head *cs.ListNode
-	if list1.Val < list2.Val {
-		head = list1
-		list1 = list1.Next
-	} else {
-		head = list2
-		list2 = list2.Next
-	}
-
-	var mergedList = head
-	for {
-		if list1 == nil {
-			head.Next = list2
-			break
-		}
-		if list2 == nil {
-			head.Next = list1
-			break
-		}
-
+	for list1 != nil && list2 != nil {
 		if list1.Val < list2.Val {
-			head.Next = list1
+			current.Next = list1
 			list1 = list1.Next
 		} else {
-			head.Next = list2
+			current.Next = list2
 			list2 = list2.Next
 		}
-
-		head = head.Next
+		current = current.Next
 	}
 
-	return mergedList
+	// Append any remaining nodes
+	if list1 != nil {
+		current.Next = list1
+	} else {
+		current.Next = list2
+	}
+
+	return head.Next
 }
