@@ -33,15 +33,17 @@ type NumArray struct {
 }
 
 func Constructor(nums []int) NumArray {
+	sums := make([]int, len(nums)+1)
+
+	for i := 0; i < len(nums); i++ {
+		sums[i+1] = sums[i] + nums[i]
+	}
+
 	return NumArray{
-		nums: nums,
+		nums: sums,
 	}
 }
 
 func (numArray *NumArray) SumRange(left int, right int) int {
-	var sum int
-	for ; left <= right; left++ {
-		sum += numArray.nums[left]
-	}
-	return sum
+	return numArray.nums[right+1] - numArray.nums[left]
 }
