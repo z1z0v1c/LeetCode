@@ -24,16 +24,9 @@ package maximumdepthofbinarytree
 import cs "github.com/z1z0v1c/leetcode/commonstructs"
 
 func maxDepth(root *cs.TreeNode) int {
-	return depth(root, 0)
-}
-
-func depth(root *cs.TreeNode, count int) int {
 	if root == nil {
-		return count
+		return 0
 	}
 
-	count++
-
-	return max(depth(root.Left, count), depth(root.Right, count))
+	return max(maxDepth(root.Left), maxDepth(root.Right)) + 1
 }
-
