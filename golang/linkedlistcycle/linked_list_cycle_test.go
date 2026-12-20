@@ -31,6 +31,12 @@ func TestHasCycle(t *testing.T) {
 			pos:    -1,
 			want:   false,
 		},
+		{
+			name:   "no cycle with two nodes",
+			values: []int{1, 2},
+			pos:    -1,
+			want:   false,
+		},
 	}
 
 	for _, test := range tests {

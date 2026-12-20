@@ -35,23 +35,13 @@ package linkedlistcycle
 import cs "github.com/z1z0v1c/leetcode/commonstructs"
 
 func hasCycle(head *cs.ListNode) bool {
-	if head == nil || head.Next == nil {
-		return false
-	}
-
-	slow := head.Next
-	fast := head.Next.Next
-	for slow != nil && fast != nil {
-		if slow == fast {
+	slow, fast := head, head
+	for fast != nil && fast.Next != nil {
+		if slow == fast.Next {
 			return true
 		}
 
-		if fast.Next == nil {
-			return false
-		}
-
-		slow = slow.Next
-		fast = fast.Next.Next
+		slow, fast = slow.Next, fast.Next.Next
 	}
 
 	return false
